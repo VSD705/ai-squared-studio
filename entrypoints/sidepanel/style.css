@@ -1,22 +1,60 @@
-:root {
-  color-scheme: light dark;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
+@import "tailwindcss" source(none);
+@source "./";
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+  --color-canvas: #f7f5f1;
+  --color-surface: #fffcf8;
+  --color-ink: #251e31;
+  --color-muted: #62596b;
+  --color-line: #e6ded6;
+  --color-plum: #342643;
+  --color-violet-ink: #563780;
+  --color-lavender: #eee5fc;
+  --color-lilac: #cdb3f7;
+  --color-apricot: #ffc298;
+  --color-peach: #ffede0;
+  --color-token-caption: #eee5fc;
 }
 
-body {
-  margin: 0;
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-violet-ink);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    html {
+      color-scheme: dark;
+      --color-canvas: #1d1726;
+      --color-surface: #2a2234;
+      --color-ink: #f8f0fb;
+      --color-muted: #c8bacf;
+      --color-line: #52425d;
+      --color-violet-ink: #e4ccff;
+      --color-lavender: #46345d;
+      --color-peach: #624339;
+    }
+  }
 }
 
-main {
-  padding: 1.25rem;
+@utility token-surface {
+  background:
+    radial-gradient(ellipse at 93% -38%, #654688 0%, transparent 62%),
+    linear-gradient(145deg, #352643, #251c31 78%);
 }
 
-h1 {
-  margin: 0;
-  font-size: 1.5rem;
-}
-
-p {
-  margin: 0.5rem 0 0;
+@utility token-rings {
+  background: repeating-radial-gradient(
+    circle at 100% 0,
+    transparent 0 22px,
+    rgb(255 255 255 / 8%) 23px 24px
+  );
+  mask-image: linear-gradient(230deg, black, transparent 68%);
 }

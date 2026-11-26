@@ -19,6 +19,10 @@ test('the Chrome package includes the side panel and toolbar service worker', as
   const entryScript = panel.match(/<script\b[^>]*\bsrc="([^"]+)"/)?.[1];
   assert.ok(entryScript, 'the panel must load a JavaScript bundle');
   assert.ok((await readFile(new URL(entryScript.replace(/^\//, ''), extension))).length > 0);
+  const stylesheet = panel.match(/<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"/)?.[1];
+  assert.ok(stylesheet, 'the panel must load the compiled stylesheet');
+  const css = await readFile(new URL(stylesheet.replace(/^\//, ''), extension), 'utf8');
+  assert.match(css, /\.token-surface\s*\{/, 'Tailwind must emit the token card utility');
   assert.ok((await readFile(new URL(manifest.background.service_worker, extension))).length > 0);
 });
 
